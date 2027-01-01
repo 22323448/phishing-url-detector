@@ -32,3 +32,11 @@ def test_high_risk_url():
         "http://192.168.1.1/login/verify/account"
     )
     assert result["risk_level"] == "High Risk"
+
+def test_url_shortener():
+    result = analyze_url("https://bit.ly/example")
+
+    assert any(
+        "URL-shortening service" in reason
+        for reason in result["reasons"]
+    )

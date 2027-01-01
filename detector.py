@@ -15,6 +15,17 @@ SUSPICIOUS_WORDS = [
     "signin"
 ]
 
+SHORTENER_DOMAINS = [
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "is.gd",
+    "cutt.ly",
+    "rebrand.ly",
+    "ow.ly",
+    "shorturl.at"
+]
+
 
 def analyze_url(url):
 
@@ -91,6 +102,16 @@ def analyze_url(url):
         reasons.append(
             "Suspicious keywords found: "
             + ", ".join(found_words)
+        )
+
+            #. Check URL shorteners
+    if any(
+        hostname == domain or hostname.endswith("." + domain)
+        for domain in SHORTENER_DOMAINS
+    ):
+        score += 15
+        reasons.append(
+            "URL uses a recognised URL-shortening service."
         )
 
     # 6. Check subdomains
